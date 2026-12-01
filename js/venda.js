@@ -6,7 +6,6 @@ function carregarSessoes() {
     const selectSessao = document.getElementById('selectSessao');
     const sessoes = JSON.parse(localStorage.getItem('sessoes')) || [];
 
-    // Pegar o ID da sessão vindo da URL (ex: venda-ingressos.html?sessaoId=123)
     const urlParams = new URLSearchParams(window.location.search);
     const sessaoIdURL = urlParams.get('sessaoId');
 
@@ -17,7 +16,6 @@ function carregarSessoes() {
         const dataFormatada = new Date(sessao.dataHora).toLocaleString('pt-BR');
         option.textContent = `${sessao.filmeTitulo} - ${sessao.salaNome} (${dataFormatada})`;
 
-        // Se o ID da URL for igual ao da sessão, já deixa selecionado!
         if (sessaoIdURL && sessao.id == sessaoIdURL) {
             option.selected = true;
         }
@@ -26,7 +24,6 @@ function carregarSessoes() {
     });
 }
 
-// Salvar a Venda de Ingresso
 document.getElementById('formVenda').addEventListener('submit', function(event) {
     event.preventDefault();
 
@@ -44,6 +41,6 @@ document.getElementById('formVenda').addEventListener('submit', function(event) 
 
     localStorage.setItem('ingressos', JSON.stringify(ingressos));
 
-    alert('🎟️ Venda realizada com sucesso!');
+    alert(' Venda realizada com sucesso!');
     document.getElementById('formVenda').reset();
 });

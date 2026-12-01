@@ -1,4 +1,3 @@
-// Executa essa função assim que a página é carregada
 document.addEventListener('DOMContentLoaded', function() {
     carregarFilmesESalas();
 });
@@ -6,12 +5,9 @@ document.addEventListener('DOMContentLoaded', function() {
 function carregarFilmesESalas() {
     const selectFilme = document.getElementById('selectFilme');
     const selectSala = document.getElementById('selectSala');
-
-    // Buscar do localStorage
     const filmes = JSON.parse(localStorage.getItem('filmes')) || [];
     const salas = JSON.parse(localStorage.getItem('salas')) || [];
 
-    // Preencher o select de filmes
     filmes.forEach(filme => {
         const option = document.createElement('option');
         option.value = filme.id; // Usamos o ID para identificar
@@ -19,7 +15,6 @@ function carregarFilmesESalas() {
         selectFilme.appendChild(option);
     });
 
-    // Preencher o select de salas
     salas.forEach(sala => {
         const option = document.createElement('option');
         option.value = sala.id; // Usamos o ID para identificar
@@ -28,7 +23,6 @@ function carregarFilmesESalas() {
     });
 }
 
-// Salvar a Sessão
 document.getElementById('formSessao').addEventListener('submit', function(event) {
     event.preventDefault();
 
@@ -38,7 +32,6 @@ document.getElementById('formSessao').addEventListener('submit', function(event)
     const filmeId = document.getElementById('selectFilme').value;
     const salaId = document.getElementById('selectSala').value;
 
-    // Encontrar os objetos completos do filme e da sala pelos seus IDs
     const filmeEncontrado = filmes.find(f => f.id == filmeId);
     const salaEncontrada = salas.find(s => s.id == salaId);
 

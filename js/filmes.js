@@ -1,9 +1,8 @@
 document.getElementById('formFilme').addEventListener('submit', function(event) {
-    event.preventDefault(); // Impede a página de recarregar ao enviar o formulário
+    event.preventDefault(); 
 
-    // 1. Pegar os valores digitados nos campos
     const filme = {
-        id: Date.now(), // Gera um ID único para o filme
+        id: Date.now(), 
         titulo: document.getElementById('titulo').value,
         genero: document.getElementById('genero').value,
         descricao: document.getElementById('descricao').value,
@@ -12,15 +11,12 @@ document.getElementById('formFilme').addEventListener('submit', function(event) 
         dataEstreia: document.getElementById('dataEstreia').value
     };
 
-    // 2. Buscar a lista de filmes já existentes no localStorage (ou criar uma nova se estiver vazia)
     let filmes = JSON.parse(localStorage.getItem('filmes')) || [];
 
-    // 3. Adicionar o novo filme na lista
     filmes.push(filme);
 
-    // 4. Salvar a lista atualizada de volta no localStorage em formato de texto (JSON)
     localStorage.setItem('filmes', JSON.stringify(filmes));
 
     alert('Filme cadastrado com sucesso!');
-    document.getElementById('formFilme').reset(); // Limpa os campos do formulário
+    document.getElementById('formFilme').reset();
 });

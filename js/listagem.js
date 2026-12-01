@@ -14,7 +14,7 @@ function carregarSessoes() {
     conteiner.innerHTML = '';
 
     sessoes.forEach(sessao => {
-        // Formatar a data para ficar bonita (dd/mm/aaaa hh:mm)
+        
         const dataFormatada = new Date(sessao.dataHora).toLocaleString('pt-BR');
 
         const cardHtml = `
@@ -37,7 +37,6 @@ function carregarSessoes() {
     });
 }
 
-// Redireciona para a página de venda passando o ID da sessão escolhida na URL
 function comprarIngresso(sessaoId) {
     window.location.href = `venda-ingressos.html?sessaoId=${sessaoId}`;
 }
